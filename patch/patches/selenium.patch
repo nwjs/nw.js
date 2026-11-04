@@ -442,3 +442,22 @@ index 8b587c2da037b0358d8eecc5256c631336f963ec..a54b77d3a0f1d7d2cab280be59789161
  from selenium.webdriver.common.by import By
  from selenium.webdriver.common.options import ArgOptions, BaseOptions
  from selenium.webdriver.common.web_extension import WebExtension
+
+diff --git a/selenium/__init__.py b/selenium/__init__.py
+index 216f27f69bdebdd9117a5e61a16e54980678d5ff..25556f24fffe3dd189b83ae28b8f71350a396e66 100644
+--- selenium/__init__.py
++++ selenium/__init__.py
+@@ -15,4 +15,12 @@
+ # specific language governing permissions and limitations
+ # under the License.
+ 
+-from selenium._version import __version__ as __version__
++# nwjs: selenium/_version.py is generated from the selenium repository's
++# version.bzl (see generate_version_module.py) during the Bazel/docs build and
++# is not checked in, so a source checkout from DEPS cannot import it and every
++# "import selenium" fails. Fall back to a placeholder version; it is only used
++# for the "selenium/<version>" user agent string.
++try:
++    from selenium._version import __version__ as __version__
++except ImportError:
++    __version__ = "0.0.0"
