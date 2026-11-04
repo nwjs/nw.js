@@ -388,7 +388,7 @@ index 0000000..f8c3312
 2.37.2
 
 diff --git a/selenium/webdriver/remote/webdriver.py b/selenium/webdriver/remote/webdriver.py
-index c03c6cc642ecc89c897d0873b539e2ef42b1c777..17ae59a8f148ff3226dc0119331f7c3863a6d703 100644
+index 8b587c2da037b0358d8eecc5256c631336f963ec..a54b77d3a0f1d7d2cab280be597891612444738e 100644
 --- selenium/webdriver/remote/webdriver.py
 +++ selenium/webdriver/remote/webdriver.py
 @@ -48,22 +48,34 @@
@@ -407,7 +407,7 @@ index c03c6cc642ecc89c897d0873b539e2ef42b1c777..17ae59a8f148ff3226dc0119331f7c38
 -from selenium.webdriver.common.bidi.input import Input
 -from selenium.webdriver.common.bidi.network import Network
 -from selenium.webdriver.common.bidi.permissions import Permissions
--from selenium.webdriver.common.bidi.script import Script
+-from selenium.webdriver.common.bidi.script import Script as BidiScript
 -from selenium.webdriver.common.bidi.session import Session
 -from selenium.webdriver.common.bidi.storage import Storage
 -from selenium.webdriver.common.bidi.webextension import WebExtension as BidiWebExtension
@@ -430,7 +430,7 @@ index c03c6cc642ecc89c897d0873b539e2ef42b1c777..17ae59a8f148ff3226dc0119331f7c38
 +    from selenium.webdriver.common.bidi.input import Input
 +    from selenium.webdriver.common.bidi.network import Network
 +    from selenium.webdriver.common.bidi.permissions import Permissions
-+    from selenium.webdriver.common.bidi.script import Script
++    from selenium.webdriver.common.bidi.script import Script as BidiScript
 +    from selenium.webdriver.common.bidi.session import Session
 +    from selenium.webdriver.common.bidi.storage import Storage
 +    from selenium.webdriver.common.bidi.webextension import WebExtension as BidiWebExtension
@@ -438,7 +438,7 @@ index c03c6cc642ecc89c897d0873b539e2ef42b1c777..17ae59a8f148ff3226dc0119331f7c38
 +    ExtensionBase64Encoded = ExtensionDataValue = ExtensionPath = None
 +    WebExtensionProtocol = None
 +    Browser = BrowsingContext = Emulation = Input = Network = None
-+    Permissions = Script = Session = Storage = BidiWebExtension = None
++    Permissions = BidiScript = Session = Storage = BidiWebExtension = None
  from selenium.webdriver.common.by import By
  from selenium.webdriver.common.options import ArgOptions, BaseOptions
  from selenium.webdriver.common.web_extension import WebExtension
