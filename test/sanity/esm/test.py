@@ -25,6 +25,8 @@ try:
     assert 'Hello world' in result
     assert "Failed to resolve module specifier 'fs'" in result
     assert re.search('"meta-url":"file://.*?/src/content/nw/test/sanity/esm/test\\.mjs"', result)
+    # PR #8401: a bare require() in the DOM now resolves from node_modules under NWESM.
+    assert 'require-pkg=greetings' in wait_for_element_id_content(driver, 'output', 'require-pkg=greetings')
     driver.find_element(By.ID, 'devtools').click()
     print('wait for devtools open')
     time.sleep(3)
@@ -44,5 +46,8 @@ try:
     assert 'Hello world' in result
     assert 'enable-features=NWESM,NWChainImportNode' in result
     assert re.search('"meta-url":"file://.*?/src/content/nw/test/sanity/esm/test\\.mjs"', result)
+    # PR #8401: require() still resolves the package, and import() now does too via Node's resolver.
+    assert 'require-pkg=greetings' in wait_for_element_id_content(driver, 'output', 'require-pkg=greetings')
+    assert 'import-pkg=greetings' in wait_for_element_id_content(driver, 'output', 'import-pkg=greetings')
 finally:
     driver.quit()
