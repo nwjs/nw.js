@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+  <head>
+    <title>input-nwdirectory</title>
+  </head>
+  <body>
+    <!-- nwdirectory folder picker: the case that crashed NW.js 0.117+ (#8393). -->
+    <input type="file" id="folder" nwdirectory />
+    <!-- Click opens the picker; WebDriver can't click a file input. -->
+    <label for="folder" id="choose">Choose a folder</label>
+    <!-- Picked folder name lands here. -->
+    <p id="result"></p>
+    <script>
+      const input = document.getElementById("folder"); // folder input
+      input.addEventListener("change", () => {
+        // nwdirectory returns the folder itself; show its name.
+        document.getElementById("result").textContent = [...input.files]
+          .map((file) => file.name)
+          .join(",");
+      });
+    </script>
+  </body>
+</html>
