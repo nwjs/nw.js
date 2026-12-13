@@ -7,6 +7,7 @@
 #include "base/task/thread_pool.h"
 #include "content/public/browser/render_widget_host.h"
 #include "chrome/browser/browser_process.h"
+#include "chrome/browser/global_features.h"
 #include "chrome/browser/devtools/devtools_window.h"
 #include "chrome/browser/extensions/devtools_util.h"
 #include "chrome/browser/extensions/extension_tab_util.h"
@@ -17,6 +18,7 @@
 #include "chrome/browser/ui/window_metadata/window_metadata_controller.h"
 #include "chrome/browser/ui/views/frame/browser_view.h"
 #include "chrome/browser/ui/views/frame/layout/browser_view_layout.h"
+#include "components/application_locale_storage/application_locale_storage.h"
 #include "components/zoom/zoom_controller.h"
 #include "content/nw/src/api/menu/menu.h"
 #include "content/nw/src/api/object_manager.h"
@@ -102,7 +104,10 @@ printing::PrinterList EnumeratePrintersAsync() {
   base::AssertBlockingAllowed();
 
   scoped_refptr<printing::PrintBackend> print_backend(
-                                                      printing::PrintBackend::CreateInstance(g_browser_process->GetApplicationLocale()));
+      printing::PrintBackend::CreateInstance(
+          g_browser_process->GetFeatures()
+              ->application_locale_storage()
+              ->GetTag()));
 
   printing::PrinterList printer_list;
   print_backend->EnumeratePrinters(printer_list);
