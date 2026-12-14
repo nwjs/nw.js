@@ -105,9 +105,7 @@ printing::PrinterList EnumeratePrintersAsync() {
 
   scoped_refptr<printing::PrintBackend> print_backend(
       printing::PrintBackend::CreateInstance(
-          g_browser_process->GetFeatures()
-              ->application_locale_storage()
-              ->GetTag()));
+          g_browser_process->GetApplicationLocale()));
 
   printing::PrinterList printer_list;
   print_backend->EnumeratePrinters(printer_list);
