@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+  <body>
+    <!-- The button a user clicks to trigger the save dialog. -->
+    <button id="save">Save</button>
+    <!-- Filled with the chosen file name once the save completes. -->
+    <p id="saved"></p>
+    <script>
+      document.getElementById("save").addEventListener("click", async () => {
+        // Opens the save dialog whose title the issue is about.
+        const handle = await window.showSaveFilePicker();
+        // Report the picked name so the test knows the save finished.
+        document.getElementById("saved").textContent = handle.name;
+      });
+    </script>
+  </body>
+</html>
