@@ -203,7 +203,7 @@ The legacy `obj.__proto__` gives you access to the prototype of that object dire
 
 ### Problems in 3rd-Party Library
 
-3rd-party libraries may use problematic ways of type checking listed above. That will cause misterious errors. Once it happens, it should be a bug of 3rd-party library. You are recommended to report a bug for the library or fix it your own.
+3rd-party libraries may use problematic ways of type checking listed above. That will cause mysterious errors. Once it happens, it should be a bug of 3rd-party library. You are recommended to report a bug for the library or fix it your own.
 
 ### Reliable Way of Type Checking Across Contexts
 

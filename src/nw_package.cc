@@ -388,7 +388,7 @@ void Package::InitWithDefault() {
   root()->Set(switches::kmMain, "nw:blank");
   base::DictValue window;
 
-  // Hide toolbar if specifed in the command line.
+  // Hide toolbar if specified in the command line.
   if (base::CommandLine::ForCurrentProcess()->HasSwitch(switches::kNoToolbar))
     window.Set(switches::kmToolbar, false);
 
@@ -493,7 +493,7 @@ void Package::ReadChromiumArgs() {
             std::move(wide_arg));
     // Note:: On Windows, the |CommandLine::StringType| will be |std::wstring|,
     // so the chromium_args[i] is not compatible. We convert the wstring to
-    // string here is safe beacuse we use ASCII only.
+    // string here is safe because we use ASCII only.
     if (!base::IsSwitch(expanded_arg, &key, &value))
       continue;
     command_line->AppendSwitchASCII(base::WideToASCII(key),

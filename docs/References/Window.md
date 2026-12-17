@@ -42,7 +42,7 @@ nw.Window.open('https://github.com', {}, function(new_win) {
 * `window_object` `{DOM Window}` _Optional_ is the DOM window
 * Returns `{Window}` the native `Window` object
 
-If `window_object` is not specifed, then return current window's `Window` object, otherwise return `window_object`'s `Window` object.
+If `window_object` is not specified, then return current window's `Window` object, otherwise return `window_object`'s `Window` object.
 
 !!! note
     If `window_object` is `iframe`'s, the function will still return topmost window's `Window` object.
@@ -406,9 +406,9 @@ Control whether to show window in taskbar or dock. See also `show_in_taskbar` in
 
 ## win.requestAttention(attension)
 
-* `attension` `{Boolean} or {Integer}` If a Boolean, it indicates to request or cancel user's attension. If an Integer, it indicates the number of times the window flashes.
+* `attention` `{Boolean} or {Integer}` If a Boolean, it indicates to request or cancel user's attension. If an Integer, it indicates the number of times the window flashes.
 
-Request the user's attension by making the window flashes in the task bar.
+Request the user's attention by making the window flashes in the task bar.
 
 !!! note "Mac"
     On Mac, value < 0 will trigger `NSInformationalRequest`, while value > 0 will trigger `NSCriticalRequest`.
@@ -674,7 +674,7 @@ See [`win.closeDevTools()` method](#winclosedevtools) for more details.
 
 Emitted when a new window is requested from this window or a child iframe. You can call `policy.*` methods in the callback to change the default behavior of opening new windows.
 
-For example, you can open the URL in system brower when user tries to open in a new window:
+For example, you can open the URL in system browser when user tries to open in a new window:
 ```javascript
 
 nw.Window.get().on('new-win-policy', function(frame, url, policy) {

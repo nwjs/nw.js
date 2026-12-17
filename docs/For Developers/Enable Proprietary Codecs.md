@@ -123,7 +123,7 @@ You will find the DLL in `out/nw` folder. The path and file name varies between 
 
 If you don't use official pre-built NW.js, you can build entire NW.js with proprietary codecs enabled by following the instructions below. See [Building NW.js](Building NW.js.md) for details of each steps.
 
-**Step 1.** Install prerequists and fetch the source code of NW.js. See *Prerequisits* and *Get the Code* sections in [Building NW.js](Building NW.js.md).
+**Step 1.** Install prerequists and fetch the source code of NW.js. See *Prerequisites* and *Get the Code* sections in [Building NW.js](Building NW.js.md).
 
 **Step 2.** Set `ffmpeg_branding` to `Chrome` when you configure GN.
 
