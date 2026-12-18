@@ -60,7 +60,7 @@ gclient_gn_args = [
 
 
 vars = {
-  'nw_src_revision': '9a959dc8a02475b34fdf8197d0e7747a438f9505',
+  'nw_src_revision': '072272b7131d53271fd7dde85f4d9c43f2fbf6b5',
   'nw_v8_revision': '72e446bf1aca4f6f29cc5fc150cb810048b8a966',
   'nw_node_revision': 'cbaf273976170e3345177ef41c6939d6976702bb',
   # The version of the NDK. Set here, to allow the autoroller to update this
