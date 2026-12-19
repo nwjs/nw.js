@@ -62,7 +62,7 @@ gclient_gn_args = [
 vars = {
   'nw_src_revision': 'eb9b4e44877e455835cce3ae8892a69cb97d0846',
   'nw_v8_revision': '72e446bf1aca4f6f29cc5fc150cb810048b8a966',
-  'nw_node_revision': 'cbaf273976170e3345177ef41c6939d6976702bb',
+  'nw_node_revision': '9ee030c0b879a44a4faee9dd7d500110c431b6dc',
   # The version of the NDK. Set here, to allow the autoroller to update this
   # value when updating the CIPD hash.
   'android_ndk_version': Str('2@30.0.16248370'),
