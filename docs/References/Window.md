@@ -221,6 +221,9 @@ Reloads the current window.
 
 ## win.reloadDev()
 
+!!! warning "Deprecated"
+    This feature is deprecated since 0.13.0. It is only available in 0.12.3 and below. See [Migration Notes from 0.12 to 0.13](../For Users/Migration/From 0.12 to 0.13.md).
+
 Reloads the current page by starting a new renderer process from scratch.
 
 ## win.reloadIgnoringCache()
