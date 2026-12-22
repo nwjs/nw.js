@@ -148,6 +148,41 @@ You could also use the modules installed by [`npm`](https://www.npmjs.com/) with
 !!! note "Native Node Modules"
     Native Node modules, built when running `npm install`, are not compatible with NW.js ABI. To use them, you have to rebuild it from source code with [`nw-gyp`](https://github.com/nwjs/nw-gyp). See [Use Native Node Modules](Advanced/Use Native Node Modules.md) for details.
 
+### Example 4 - Show a startup image
+
+Keep `index.html` from Example 1. Put a 400 × 240 image named `startup.png` beside it. Set [`main`](../References/Manifest Format.md#main) in `package.json` to a script so you can open the two windows with different options.
+
+```json
+{
+  "name": "helloworld",
+  "main": "start.js",
+  "startup_image": "startup.png"
+}
+```
+
+Create `start.js` in the same directory. The script reads `startup_image` from [`nw.App.manifest`](../References/App.md#appmanifest). This field belongs to the example, so you can change the image without editing the script.
+
+```javascript
+nw.Window.open(nw.App.manifest.startup_image, {
+  frame: false,
+  resizable: false,
+  position: 'center',
+  width: 400,
+  height: 240
+}, splash => {
+  splash.once('loaded', () => {
+    nw.Window.open('index.html', { show: false }, main => {
+      main.once('loaded', () => {
+        main.show();
+        splash.close();
+      });
+    });
+  });
+});
+```
+
+Run the app as in Example 1. The splash window loads the image first. The main window stays hidden until its [`loaded` event](../References/Window.md#event-loaded), so you don't need to guess how long startup will take. For an animated splash, set `startup_image` to the path of a local HTML page with a CSS animation.
+
 ## What's next
 
 See [Debugging with DevTools](Debugging with DevTools.md) for debugging NW.js apps.
