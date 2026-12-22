@@ -199,6 +199,8 @@ static_library("nw_browser") {
 static_library("nw_renderer") {
   deps = [
     "//base",
+    "//net",
+    "//url",
     "//build:nwjs_buildflags",
     "//extensions/common",
     "//extensions/renderer",

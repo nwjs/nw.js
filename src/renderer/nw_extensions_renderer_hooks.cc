@@ -16,6 +16,9 @@
 #include "base/logging.h"
 #include "base/i18n/icu_util.h"
 #include "base/strings/utf_string_conversions.h"
+#include "base/strings/string_util.h"
+#include "net/base/filename_util.h"
+#include "url/gurl.h"
 #include "base/threading/thread.h"
 #include "base/values.h"
 #include "ui/base/resource/resource_bundle.h"
@@ -132,6 +135,52 @@ v8::Handle<v8::Object> AsObjectOrEmpty(v8::Handle<v8::Value> value) {
 
 }
 
+namespace {
+
+// Node's own import hook, wrapped by HostImportModuleFromApp().
+HostImportModuleFn g_node_host_import_module_fn = nullptr;
+
+// Node's ESM loader finds packages from a file:// parent URL, but app pages
+// are chrome-extension://<app id>/ URLs, so import('pkg') from them failed
+// (nwjs/nw.js#8333). For bare specifiers, give Node the page's file in the
+// app folder as the referrer. Relative and URL specifiers keep the page's
+// URL, so they still fall back to the DOM's resolver as before.
+void HostImportModuleFromApp(v8::Local<v8::Context> context,
+                             v8::Local<v8::Data> host_defined_options,
+                             v8::Local<v8::Value> referrer_resource_url,
+                             v8::Local<v8::String> specifier,
+                             v8::ModuleImportPhase import_phase,
+                             v8::Local<v8::FixedArray> import_attributes,
+                             v8::MaybeLocal<v8::Promise>* retval) {
+  v8::Isolate* isolate = v8::Isolate::GetCurrent();
+  v8::Local<v8::Value> referrer = referrer_resource_url;
+  if (!g_extension_id.empty() && !g_extension_root.empty() &&
+      !referrer_resource_url.IsEmpty() && referrer_resource_url->IsString()) {
+    std::string spec = *v8::String::Utf8Value(isolate, specifier);
+    bool bare = !spec.empty() && !base::StartsWith(spec, "/") &&
+                !base::StartsWith(spec, "./") &&
+                !base::StartsWith(spec, "../") && !GURL(spec).is_valid();
+    GURL page(*v8::String::Utf8Value(isolate, referrer_resource_url));
+    if (bare && page.SchemeIs("chrome-extension") &&
+        page.host() == g_extension_id) {
+      std::string root = net::FilePathToFileURL(
+          base::FilePath::FromUTF8Unsafe(g_extension_root)).spec();
+      if (base::EndsWith(root, "/"))
+        root.pop_back();
+      // page.path() starts with "/" and is already escaped.
+      std::string file_url = root + std::string(page.path());
+      v8::Local<v8::String> file_referrer;
+      if (v8::String::NewFromUtf8(isolate, file_url.c_str()).ToLocal(&file_referrer))
+        referrer = file_referrer;
+    }
+  }
+  g_node_host_import_module_fn(context, host_defined_options, referrer,
+                               specifier, import_phase, import_attributes,
+                               retval);
+}
+
+}  // namespace
+
 const std::string& get_main_extension_id() {
   return g_extension_id;
 }
@@ -225,6 +274,11 @@ void ContextCreationHook(blink::WebLocalFrame* frame, ScriptContext* context) {
   g_web_worker_thread_new_fn = (VoidPtr2Fn)WebWorkerNewThreadHook;
   if (!g_is_node_initialized_fn())
     g_setup_nwnode_fn(0, nullptr, worker_support);
+  if (g_host_import_module_fn &&
+      g_host_import_module_fn != HostImportModuleFromApp) {
+    g_node_host_import_module_fn = g_host_import_module_fn;
+    g_host_import_module_fn = HostImportModuleFromApp;
+  }
 
   bool mixed_context = false;
   bool node_init_run = false;
@@ -408,7 +462,10 @@ void ContextCreationHook(blink::WebLocalFrame* frame, ScriptContext* context) {
   }
   g_context->Exit();
 
-  if (!base::FeatureList::IsEnabled(blink::features::kNWESM))  {
+  // Also under NWESM: without it, require() in the DOM can't find the app's
+  // node_modules when there's no node-main (nwjs/nw.js#8333). The script
+  // checks for require, which an ES module node-main doesn't define.
+  {
     std::string set_nw_script = "'use strict';";
     v8::MicrotasksScope microtasks(isolate, context->v8_context()->GetMicrotaskQueue(),
 				   v8::MicrotasksScope::kDoNotRunMicrotasks);
@@ -428,6 +485,7 @@ void ContextCreationHook(blink::WebLocalFrame* frame, ScriptContext* context) {
         // Make node's relative modules work
         "if (typeof nw.process != 'undefined' && "
         "typeof nw.process.mainModule != 'undefined' && "
+        "typeof nw.global.require == 'function' && "
         "(!nw.process.mainModule.filename || nw.process.mainModule.filename === 'blank' ||"
         "nw.process.mainModule.filename.indexOf('_generated_background_page.html') >= 0)) {"
         "  let root = '" + root_path + "';"

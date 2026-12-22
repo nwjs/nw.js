@@ -30,6 +30,12 @@
     console.log(txt);
     output.textContent += txt + '\r\n';
   }
+  // PR #8401: a bare require() in the DOM must resolve from the app's node_modules under NWESM.
+  try {
+    log('require-pkg=' + require('greet'));
+  } catch (e) {
+    log('require-pkg-error=' + e.message);
+  }
   try {
     const t = await import('https://cdn.skypack.dev/lodash-es');
     log(t.capitalize('hello world'));
@@ -41,6 +47,13 @@
     });
   } catch (e) {
     log(e.message);
+  }
+  // PR #8401: a bare import() in the DOM reaches Node's resolver only under NWChainImportNode.
+  try {
+    const pkg = await import('greet');
+    log('import-pkg=' + pkg.default);
+  } catch (e) {
+    log('import-pkg-error=' + e.message);
   }
   while (true) {
     const msg = await logq.extractHead();
