@@ -11,7 +11,7 @@
 
 ## Prerequisites
 
-NW.js use same build tools and similar steps as Chromium. Read the instructions according to your platform to install `depot_tools` and other prerequistes:
+NW.js use same build tools and similar steps as Chromium. Read the instructions according to your platform to install `depot_tools` and other prerequisites:
 
 * [Windows](https://chromium.googlesource.com/chromium/src/+/master/docs/windows_build_instructions.md)
 * [Mac OS X](https://chromium.googlesource.com/chromium/src/+/master/docs/mac_build_instructions.md)
