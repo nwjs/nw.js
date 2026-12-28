@@ -22,7 +22,7 @@ This guide will show you how to sign NW.js based apps for macOS.
 
 ## Build the App
 
-Download NW.js MAS build from [nwjs.io](http://dl.nwjs.io/v0.19.5-mas-beta/) and build your app as described in [Package and Distribute](../Package and Distribute.md).
+Download the NW.js MAS build from [dl.nwjs.io](http://dl.nwjs.io/) and build your app as described in [Package and Distribute](../Package and Distribute.md). MAS builds are published for every release with `-mas` in the file name (e.g. `nwjs-v0.32.0-mas-x64.zip`), so apps built with any version of NW.js can be signed this way.
 
 ## Sign the App
 
