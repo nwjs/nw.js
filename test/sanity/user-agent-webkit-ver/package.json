@@ -1,0 +1,5 @@
+{
+  "name": "user-agent-webkit-ver",
+  "main": "index.html",
+  "user-agent": "%webkit_ver"
+}
